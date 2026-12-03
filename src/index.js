@@ -1,10 +1,15 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 import './css/bootstrap.css';
 import './css/maicons.css';
 import './css/theme.css';
 import App from './App';
 
-// index.js: renderiza <App /> dentro del <div id="root"> de public/index.html
+// BrowserRouter envuelve la app para poder usar rutas (URLs) dentro de ella
 const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<App />);
+root.render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);

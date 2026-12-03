@@ -8,7 +8,7 @@ import work7 from '../img/work-7.jpg';
 import work8 from '../img/work-8.jpg';
 import work9 from '../img/work-9.jpg';
 
-// Arreglo de objetos: más adelante será el estado del CRUD
+
 export const proyectos = [
   { id: 1, titulo: 'Proyecto 1', categoria: 'mobile', imagen: work1, descripcion: 'Proyecto de ejemplo' },
   { id: 2, titulo: 'Proyecto 2', categoria: 'mobile', imagen: work2, descripcion: 'Proyecto de ejemplo' },

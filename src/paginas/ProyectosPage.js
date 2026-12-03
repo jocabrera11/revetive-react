@@ -42,6 +42,11 @@ const ProyectosPage = () => {
   // READ con filtro: solo mostramos los de la categoría elegida
   const proyectosVisibles =
     filtro === 'todos' ? proyectos : proyectos.filter((p) => p.categoria === filtro);
+    // reduce: recorre el arreglo y acumula un objeto con el conteo por categoría
+  const conteo = proyectos.reduce((acc, p) => {
+    acc[p.categoria] = (acc[p.categoria] || 0) + 1;
+    return acc;
+    }, {});
 
   return (
     <>
@@ -52,6 +57,9 @@ const ProyectosPage = () => {
         onActualizar={actualizarProyecto}
         onCancelar={() => setEditando(null)}
       />
+      <p className="text-center">
+          Total: {proyectos.length} | web: {conteo.web || 0} | mobile: {conteo.mobile || 0} | desktop: {conteo.desktop || 0}
+      </p>
       <Filtros filtro={filtro} onCambiarFiltro={setFiltro} />
       <Proyectos
         proyectos={proyectosVisibles}
